@@ -1,4 +1,5 @@
 const TOKEN_KEY = 'naturere_urban_token';
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 
 export function getAuthToken() {
   return localStorage.getItem(TOKEN_KEY);
@@ -23,7 +24,7 @@ export async function apiFetch(path, options = {}) {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const res = await fetch(`/api${path}`, {
+  const res = await fetch(`${API_BASE}/api${path}`, {
     ...options,
     headers,
   });
