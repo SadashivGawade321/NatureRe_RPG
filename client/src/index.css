@@ -1,0 +1,296 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-canvas: 246 247 243;
+  --color-surface: 255 255 255;
+  --color-ink: 32 43 39;
+  --color-ink-muted: 107 117 111;
+  --color-line: 228 233 228;
+  --color-forest: 23 77 58;
+  --color-forest-dark: 16 56 42;
+  --color-forest-light: 235 243 239;
+  --color-leaf: 41 150 91;
+  --color-leaf-light: 234 247 240;
+}
+
+.dark {
+  --color-canvas: 11 18 15;
+  --color-surface: 19 31 26;
+  --color-ink: 237 244 240;
+  --color-ink-muted: 155 176 165;
+  --color-line: 36 54 46;
+  --color-forest: 27 94 68;
+  --color-forest-dark: 20 71 51;
+  --color-forest-light: 23 53 42;
+  --color-leaf: 62 207 130;
+  --color-leaf-light: 20 58 43;
+  color-scheme: dark;
+}
+
+@layer base {
+  body {
+    background-color: rgb(var(--color-canvas));
+    color: rgb(var(--color-ink));
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-x: hidden;
+  }
+
+  .dark input,
+  .dark select,
+  .dark textarea {
+    color: rgb(var(--color-ink));
+  }
+
+  .dark select option {
+    background-color: #131f1a;
+    color: #edf4f0;
+  }
+}
+
+/* Accessible dark-mode contrast for forest text/borders on dark surfaces */
+.dark .text-forest {
+  color: #63dca0;
+}
+
+.dark .bg-forest.text-white,
+.dark .bg-forest .text-forest {
+  color: #ffffff;
+}
+
+.dark .border-forest {
+  border-color: #3bb377;
+}
+
+/* Harmonize soft alert & table tint backgrounds in dark mode */
+.dark .bg-amber-50,
+.dark .bg-amber-50\/50 {
+  background-color: rgba(120, 53, 15, 0.34);
+}
+.dark .text-amber-900,
+.dark .text-amber-800,
+.dark .text-amber-700 {
+  color: #fcd34d;
+}
+.dark .border-amber-200 {
+  border-color: rgba(217, 119, 6, 0.4);
+}
+
+.dark .bg-red-50,
+.dark .bg-red-50\/40,
+.dark .bg-red-50\/50 {
+  background-color: rgba(127, 29, 29, 0.34);
+}
+.dark .text-red-800,
+.dark .text-red-700 {
+  color: #fca5a5;
+}
+.dark .border-red-200 {
+  border-color: rgba(220, 38, 38, 0.4);
+}
+
+.dark .bg-emerald-50 {
+  background-color: rgba(6, 78, 59, 0.4);
+}
+.dark .text-emerald-900,
+.dark .text-emerald-800,
+.dark .text-emerald-700 {
+  color: #6ee7b7;
+}
+.dark .border-emerald-200 {
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+.dark .bg-sky-50,
+.dark .bg-sky-50\/30,
+.dark .bg-sky-50\/40 {
+  background-color: rgba(12, 74, 110, 0.34);
+}
+.dark .text-sky-900,
+.dark .text-sky-800 {
+  color: #7dd3fc;
+}
+.dark .border-sky-200 {
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+.dark .bg-orange-50,
+.dark .bg-orange-50\/30,
+.dark .bg-orange-50\/40 {
+  background-color: rgba(124, 45, 18, 0.34);
+}
+.dark .text-orange-900 {
+  color: #fdba74;
+}
+
+.dark .bg-gray-100,
+.dark .bg-gray-100\/70 {
+  background-color: rgba(36, 54, 46, 0.75);
+}
+.dark .text-gray-700 {
+  color: #cbd5d0;
+}
+.dark .border-gray-200 {
+  border-color: rgba(71, 95, 83, 0.65);
+}
+
+/* Recharts tooltip styling in dark mode */
+.dark .recharts-default-tooltip {
+  background-color: #131f1a !important;
+  border-color: #24362e !important;
+  color: #edf4f0 !important;
+}
+
+.dark .recharts-tooltip-item {
+  color: #edf4f0 !important;
+}
+
+/* Subtle enterprise scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(var(--color-canvas));
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b7c4bc;
+  border-radius: 3px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #334a3f;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8fa397;
+}
+
+/* RPG Foundation — Nature:re Urban Animated Intro Loader */
+@keyframes nruEnterLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-90px) scale(0.92);
+  }
+  65% {
+    opacity: 1;
+    transform: translateX(6px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes nruEnterRight {
+  0% {
+    opacity: 0;
+    transform: translateX(90px) scale(0.92);
+  }
+  65% {
+    opacity: 1;
+    transform: translateX(-6px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes nruRiseCorridor {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scaleX(0.75);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scaleX(1);
+  }
+}
+
+@keyframes nruBloomCenter {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) translateY(14px);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.02) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes nruFlutter {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(3deg);
+  }
+}
+
+@keyframes nruProgressFill {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.nru-enter-left {
+  animation: nruEnterLeft 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.nru-enter-right {
+  animation: nruEnterRight 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.nru-rise-corridor {
+  animation: nruRiseCorridor 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+
+.nru-bloom-center {
+  animation: nruBloomCenter 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
+}
+
+.nru-flutter {
+  animation: nruFlutter 2.4s ease-in-out infinite;
+}
+
+.nru-progress-fill {
+  animation: nruProgressFill 2.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nru-enter-left,
+  .nru-enter-right,
+  .nru-rise-corridor,
+  .nru-bloom-center,
+  .nru-flutter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@keyframes nruBounceSubtle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-bounce-subtle {
+  animation: nruBounceSubtle 3s ease-in-out infinite;
+}

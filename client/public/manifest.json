@@ -1,0 +1,17 @@
+{
+  "name": "Nature:re Urban",
+  "short_name": "Nature:re Urban",
+  "description": "One Platform. Complete Project Visibility. Green Corridor Management & Offline Field Operations.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F6F7F3",
+  "theme_color": "#174D3A",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
