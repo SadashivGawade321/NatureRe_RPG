@@ -1,6 +1,16 @@
-# Nature:re Urban — Green Corridor Management Platform
+# 🌿 Nature:re Urban — Green Corridor Management Platform
 
 **RPG Foundation Initiative · One Platform. Complete Project Visibility.**
+
+![React](https://img.shields.io/badge/React-18.3-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-7.3-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-24.x-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Express.js](https://img.shields.io/badge/Express.js-4.21-174D3A?style=for-the-badge&logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB_Ready-Mongoose_8-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![JWT](https://img.shields.io/badge/Auth-JWT_%2B_bcryptjs-29965B?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
+![SheetJS](https://img.shields.io/badge/Excel-SheetJS_XLSX-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white)
+![PWA](https://img.shields.io/badge/Offline-PWA_%2B_IndexedDB-174D3A?style=for-the-badge&logo=pwa&logoColor=white)
 
 Nature:re Urban is a full-stack, offline-first Green Corridor Project Management, Site Monitoring, Field Operations, and Budget Management platform covering six urban restoration sites across Mumbai and Pune.
 
@@ -8,14 +18,15 @@ Nature:re Urban is a full-stack, offline-first Green Corridor Project Management
 
 ## Table of Contents
 1. [Problem Statement & Project Motive](#1-problem-statement--project-motive)
-2. [Six Green Corridor Sites](#2-six-green-corridor-sites)
-3. [System Architecture](#3-system-architecture)
-4. [Roles, Permissions & Backend Restrictions](#4-roles-permissions--backend-restrictions)
-5. [Core Workflow Diagrams](#5-core-workflow-diagrams)
-6. [How Every Module Works](#6-how-every-module-works)
-7. [Project Structure](#7-project-structure)
-8. [Local Setup & Demo Accounts](#8-local-setup--demo-accounts)
-9. [Prototype Rules & Production Hardening Checklist](#9-prototype-rules--production-hardening-checklist)
+2. [Tech Stack & Design Color Palette](#2-tech-stack--design-color-palette)
+3. [Six Green Corridor Sites](#3-six-green-corridor-sites)
+4. [System Architecture](#4-system-architecture)
+5. [Roles, Permissions & Backend Restrictions](#5-roles-permissions--backend-restrictions)
+6. [Core Workflow Diagrams](#6-core-workflow-diagrams)
+7. [How Every Module Works](#7-how-every-module-works)
+8. [Project Structure](#8-project-structure)
+9. [Local Setup & Demo Accounts](#9-local-setup--demo-accounts)
+10. [Prototype Rules & Production Hardening Checklist](#10-prototype-rules--production-hardening-checklist)
 
 ---
 
@@ -31,7 +42,35 @@ Before this platform, project tracking and budgets were maintained across discon
 
 ---
 
-## 2. Six Green Corridor Sites
+## 2. Tech Stack & Design Color Palette
+
+### Technology Stack
+
+| Layer | Technology | Purpose in Nature:re Urban |
+|---|---|---|
+| **Frontend UI** | ![React](https://img.shields.io/badge/React_18-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![JavaScript](https://img.shields.io/badge/JavaScript_ES2023-323330?style=flat-square&logo=javascript&logoColor=F7DF1E) | Modular component architecture across role dashboards, site dossiers, and field forms |
+| **Build & Routing** | ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white) ![React Router](https://img.shields.io/badge/React_Router_v6-CA4245?style=flat-square&logo=reactrouter&logoColor=white) | Fast bundling, `/api` proxy in dev, and role-protected SPA routing |
+| **Styling & Icons** | ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white) ![Lucide](https://img.shields.io/badge/Lucide_Icons-29965B?style=flat-square) | Custom Light & Dark theme CSS tokens, responsive mobile bottom navigation |
+| **Charts & Analytics** | ![Recharts](https://img.shields.io/badge/Recharts_2-174D3A?style=flat-square) | Interactive monthly Plan vs Actual, site utilisation, and task distribution charts |
+| **Excel Integration** | ![SheetJS](https://img.shields.io/badge/SheetJS_XLSX-217346?style=flat-square&logo=microsoftexcel&logoColor=white) | Client-side parsing, flexible column mapping, and validation of 16-col & 33-col workbooks |
+| **Offline & PWA** | ![PWA](https://img.shields.io/badge/Service_Worker_%2B_IndexedDB-174D3A?style=flat-square&logo=pwa&logoColor=white) | Shell caching (`sw.js`), local photo/report queue (`naturere-urban-offline`), and sync retry |
+| **Backend Server** | ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white) ![Express](https://img.shields.io/badge/Express.js-000000?style=flat-square&logo=express&logoColor=white) | REST API (`/api/*`), static SPA host, RBAC & partner-site isolation middleware |
+| **Auth & Security** | ![JWT](https://img.shields.io/badge/JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white) ![bcrypt](https://img.shields.io/badge/bcryptjs-174D3A?style=flat-square) | Signed stateless session tokens and salted password hashing |
+| **Data & Schemas** | ![JSON](https://img.shields.io/badge/Local_JSON_Store-29965B?style=flat-square&logo=json&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB_%2B_Mongoose_8-47A248?style=flat-square&logo=mongodb&logoColor=white) | Instant local JSON persistence (`store.json`) with Mongoose schemas ready for MongoDB |
+
+### Brand & Theme Color Palette (Light & Dark Mode)
+
+![Primary Forest Green](https://img.shields.io/badge/Primary_Forest-%23174D3A-174D3A?style=for-the-badge)
+![Secondary Leaf Green](https://img.shields.io/badge/Secondary_Leaf-%2329965B-29965B?style=for-the-badge)
+![Light Canvas](https://img.shields.io/badge/Light_Canvas-%23F6F7F3-F6F7F3?style=for-the-badge)
+![Dark Canvas](https://img.shields.io/badge/Dark_Canvas-%230B120F-0B120F?style=for-the-badge)
+![Dark Accent Mint](https://img.shields.io/badge/Dark_Mint_Accent-%2363DCA0-63DCA0?style=for-the-badge)
+![Warning Amber](https://img.shields.io/badge/Warning_Amber-%23D97706-D97706?style=for-the-badge)
+![Alert Red](https://img.shields.io/badge/Alert_Red-%23DC2626-DC2626?style=for-the-badge)
+
+---
+
+## 3. Six Green Corridor Sites
 
 | Code | Site Name | City | Configurable Coordinates |
 |---|---|---|---|
@@ -44,7 +83,7 @@ Before this platform, project tracking and budgets were maintained across discon
 
 ---
 
-## 3. System Architecture
+## 4. System Architecture
 
 ```mermaid
 flowchart TB
@@ -81,7 +120,7 @@ flowchart TB
 
 ---
 
-## 4. Roles, Permissions & Backend Restrictions
+## 5. Roles, Permissions & Backend Restrictions
 
 All access rules are enforced on the **backend Express middleware and query layer** (`server/middleware/auth.js`, `server/services/accessService.js`)—never by hiding UI buttons alone.
 
@@ -104,7 +143,7 @@ All access rules are enforced on the **backend Express middleware and query laye
 
 ---
 
-## 5. Core Workflow Diagrams
+## 6. Core Workflow Diagrams
 
 ### A. End-to-End Platform Workflow
 
@@ -168,7 +207,7 @@ flowchart TD
 
 ---
 
-## 6. How Every Module Works
+## 7. How Every Module Works
 
 ### 1. Landing Experience, Animated Loader & Theme
 - **Animated Entrance Loader (`NatureIntroLoader.jsx`):** Plays on initial website open / browser reload per device, bringing native flora and fauna from left and right into the **RPG Foundation — Nature:re Urban** green corridor emblem before fading into the app.
@@ -210,7 +249,7 @@ flowchart TD
 
 ---
 
-## 7. Project Structure
+## 8. Project Structure
 
 ```text
 rpg/
@@ -240,7 +279,7 @@ rpg/
 
 ---
 
-## 8. Local Setup & Demo Accounts
+## 9. Local Setup & Demo Accounts
 
 ### Run Locally
 ```powershell
@@ -266,7 +305,7 @@ npm run start:server
 
 ---
 
-## 9. Prototype Rules & Production Hardening Checklist
+## 10. Prototype Rules & Production Hardening Checklist
 
 - **Prototype Integrity:** Uses invented sample data only; no real staff details, confidential financial figures, or unverified GPS coordinates are included. Existing live applications remain untouched.
 - **Pending Organisational Decisions:** Official progress `%` formula, field-to-task auto-sync rules, official plant-loss categories/severity thresholds, partner-visible vendor/WO fields, budget alert thresholds, staff post-sync edit window, and verified site GPS coordinates.
